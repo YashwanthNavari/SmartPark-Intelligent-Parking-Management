@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartPark — Intelligent Parking Management</title>
+  <meta name="description" content="A real-time smart parking system with animated vehicle simulation, live slot tracking, and automated billing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-icon">🅿</div>
+      <div>
+        <div class="brand-name">SmartPark</div>
+        <div class="brand-sub">Intelligent Parking System</div>
+      </div>
+    </div>
+
+    <div class="header-stats">
+      <div class="stat-pill" id="statTotal">
+        <span class="stat-label">Total</span>
+        <span class="stat-val" id="valTotal">20</span>
+      </div>
+      <div class="stat-pill available" id="statAvailable">
+        <span class="stat-dot"></span>
+        <span class="stat-label">Available</span>
+        <span class="stat-val" id="valAvailable">20</span>
+      </div>
+      <div class="stat-pill occupied" id="statOccupied">
+        <span class="stat-dot"></span>
+        <span class="stat-label">Occupied</span>
+        <span class="stat-val" id="valOccupied">0</span>
+      </div>
+      <div class="stat-pill revenue" id="statRevenue">
+        <span class="stat-label">Revenue</span>
+        <span class="stat-val" id="valRevenue">₹0</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="live-badge">
+        <span class="pulse-dot"></span> LIVE
+      </div>
+      <div class="clock" id="liveClock">00:00:00</div>
+    </div>
+  </header>
+
+  <!-- ── APP LAYOUT ── -->
+  <div class="app-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <button class="btn-enter" id="btnEnterVehicle">
+          <span class="btn-icon">🚗</span>
+          <span>Enter Vehicle</span>
+        </button>
+        <button class="btn-secondary" id="btnRunDemo" style="margin-top: 10px; width: 100%;">
+          <span class="btn-icon">✨</span>
+          <span>Run Demo Simulation</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Search & Filter</div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search plate..." class="search-input" />
+        </div>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="available">Available</button>
+          <button class="filter-pill" data-filter="occupied">Occupied</button>
+          <button class="filter-pill" data-filter="reserved">Reserved</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Legend</div>
+        <div class="legend-items">
+          <div class="legend-item"><span class="legend-dot available"></span>Available</div>
+          <div class="legend-item"><span class="legend-dot occupied"></span>Occupied</div>
+          <div class="legend-item"><span class="legend-dot reserved"></span>Reserved</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Pricing</div>
+        <div class="pricing-info">
+          <div class="price-row"><span>Base Rate</span><span class="price-val">₹2 / min</span></div>
+          <div class="price-row"><span>First 10 min</span><span class="price-val free">Free</span></div>
+          <div class="price-row"><span>Peak Hours</span><span class="price-val peak">1.5×</span></div>
+          <div class="price-note">Peak: 8–10 AM &amp; 5–8 PM</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Activity Feed</div>
+        <div class="activity-feed" id="activityFeed">
+          <div class="activity-empty">No activity yet</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── PARKING LOT ── -->
+    <main class="parking-main">
+      <div class="lot-scroll-wrapper">
+
+        <!-- Floor Switcher -->
+        <div class="floor-switcher">
+          <button class="floor-tab active" data-floor="0">Ground Floor</button>
+          <button class="floor-tab" data-floor="1">Floor 1</button>
+        </div>
+
+        <!-- Entry gate -->
+        <div class="gate-area entry-gate-area">
+          <div class="gate-structure">
+            <div class="gate-post left"></div>
+            <div class="gate-sign">
+              <span>🚧</span>
+              <span class="gate-label">ENTRY</span>
+            </div>
+            <div class="gate-post right"></div>
+          </div>
+          <div class="gate-road"></div>
+        </div>
+
+        <!-- Main lot container (car layer is absolute inside this) -->
+        <div class="lot-container" id="lotContainer">
+          <!-- Left slot columns -->
+          <div class="slot-col" id="colA"></div>
+          <div class="slot-col" id="colB"></div>
+
+          <!-- Lane -->
+          <div class="lane" id="laneEl">
+            <div class="lane-arrow top">▼</div>
+            <div class="lane-center-line"></div>
+            <div class="lane-arrow bottom">▼</div>
+          </div>
+
+          <!-- Right slot columns -->
+          <div class="slot-col" id="colC"></div>
+          <div class="slot-col" id="colD"></div>
+
+          <!-- Car animation layer -->
+          <div class="car-layer" id="carLayer"></div>
+        </div>
+
+        <!-- Exit gate -->
+        <div class="gate-area exit-gate-area">
+          <div class="gate-road"></div>
+          <div class="gate-structure">
+            <div class="gate-post left"></div>
+            <div class="gate-sign">
+              <span>🚪</span>
+              <span class="gate-label">EXIT</span>
+            </div>
+            <div class="gate-post right"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══ MODAL: Enter Vehicle ═══ -->
+  <div class="modal-overlay hidden" id="modalEnter">
+    <div class="modal glass-modal" id="modalEnterBox">
+      <div class="modal-header">
+        <div class="modal-title">🚗 Vehicle Entry</div>
+        <button class="modal-close" id="btnCancelEnter">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="input-label">Vehicle Plate Number</label>
+        <input class="plate-input" id="plateInput" type="text" placeholder="e.g. MH12AB1234" maxlength="12" autocomplete="off" />
+        <div class="input-error hidden" id="plateError">Please enter a valid plate number.</div>
+        <div class="suggested-slot-box" id="suggestedBox">
+          <div class="suggested-label">🎯 Suggested Slot</div>
+          <div class="suggested-slot-id" id="suggestedId">—</div>
+          <div class="suggested-desc" id="suggestedDesc">Nearest available slot</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-action" id="btnConfirmEnter">Confirm Entry</button>
+        <button class="btn-secondary" id="btnCancelEnter2">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: Slot Info / Exit ═══ -->
+  <div class="modal-overlay hidden" id="modalSlot">
+    <div class="modal glass-modal" id="modalSlotBox">
+      <div class="modal-header">
+        <div class="modal-title">🅿️ Slot Details</div>
+        <button class="modal-close" id="btnCloseSlot">✕</button>
+      </div>
+      <div class="modal-body" id="slotInfoBody">
+        <!-- filled by JS -->
+      </div>
+      <div class="modal-footer" id="slotInfoFooter">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: Receipt ═══ -->
+  <div class="modal-overlay hidden" id="modalReceipt">
+    <div class="modal receipt-modal glass-modal">
+      <div class="receipt-header">
+        <div class="receipt-logo">🧾</div>
+        <div class="receipt-title">Parking Receipt</div>
+        <div class="receipt-subtitle">SmartPark System</div>
+      </div>
+      <div class="receipt-body" id="receiptBody">
+        <!-- filled by JS -->
+      </div>
+      <button class="btn-action receipt-done" id="btnCloseReceipt">✓ Done</button>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST ═══ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Shared logic -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

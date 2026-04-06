@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Settings — SmartPark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .settings-container { max-width: 600px; margin: 50px auto; padding: 40px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 30px; backdrop-filter: blur(20px); }
+    .settings-group { margin-bottom: 30px; }
+    .label { display: block; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 12px; }
+    .input-wrapper { display: flex; align-items: center; gap: 15px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+    .input-wrapper input { background: transparent; border: none; color: #fff; font-size: 18px; font-weight: 700; width: 100%; outline: none; }
+    .input-unit { color: rgba(255,255,255,0.3); font-weight: 600; }
+    .settings-footer { margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; display: flex; justify-content: flex-end; }
+    
+    .btn-save { background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; border: none; padding: 14px 40px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+    .btn-save:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3); }
+    .btn-save:disabled { opacity: 0.5; filter: grayscale(1); }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="page-content">
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon">⚙️</div>
+        <div>
+          <div class="brand-name">Settings</div>
+          <div class="brand-sub">Manage System Parameters</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="settings-container">
+      <div class="settings-group">
+        <span class="label">Base Parking Rate</span>
+        <div class="input-wrapper">
+          <input type="number" id="baseRate" value="2" />
+          <span class="input-unit">₹/min</span>
+        </div>
+      </div>
+      
+      <div class="settings-group">
+        <span class="label">Free Duration</span>
+        <div class="input-wrapper">
+          <input type="number" id="freeMin" value="10" />
+          <span class="input-unit">mins</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="label">Peak Hour Multiplier</span>
+        <div class="input-wrapper">
+          <input type="number" step="0.1" id="peakMult" value="1.5" />
+          <span class="input-unit">multiplier</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="label">Reservation Fee</span>
+        <div class="input-wrapper">
+          <input type="number" id="resFee" value="50" />
+          <span class="input-unit">₹/fixed</span>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button class="btn-save" id="btnSaveConfig">Save Configurations</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>

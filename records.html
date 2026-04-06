@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parking Records — SmartPark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .records-container { padding: 40px; }
+    .records-table-card { 
+      background: rgba(255, 255, 255, 0.03); 
+      backdrop-filter: blur(20px); 
+      border: 1px solid rgba(255, 255, 255, 0.05); 
+      border-radius: 20px; 
+      overflow: hidden; 
+    }
+    .records-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    .records-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .records-table th { padding: 18px 30px; font-size: 13px; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); font-weight: 600; letter-spacing: 0.5px; }
+    .records-table td { padding: 18px 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.02); font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+    .records-table tr:hover { background: rgba(255, 255, 255, 0.01); }
+    .plate-badge { font-family: 'JetBrains Mono'; background: rgba(99, 102, 241, 0.1); color: #818cf8; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+    .status-pill { padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .status-pill.success { background: rgba(74, 222, 128, 0.1); color: #4ade80; }
+    
+    .search-bar { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 10px 15px; color: #fff; width: 300px; }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="page-content">
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon">📜</div>
+        <div>
+          <div class="brand-name">Session History</div>
+          <div class="brand-sub">Complete Logs</div>
+        </div>
+      </div>
+      <input type="text" class="search-bar" id="recordSearch" placeholder="Search vehicle or slot..." />
+    </header>
+
+    <div class="records-container">
+      <div class="records-table-card">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Slot</th>
+              <th>Entry</th>
+              <th>Exit</th>
+              <th>Duration</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <!-- Filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/records.js"></script>
+</body>
+</html>
